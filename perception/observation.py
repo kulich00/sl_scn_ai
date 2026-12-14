@@ -3,4 +3,4 @@ class Observation:
         self.timestamp = timestamp
         self.frame = frame
         self.audio = audio
-    
+

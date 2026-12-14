@@ -4,7 +4,7 @@ class ControlState:
         self.vent_closed = False
         self.right_closed = False
         self.tablet_open = False
-        self.current_camera = None
+        self.current_camera = 6
 
     def door_status_text(self):
         if self.left_closed == False:
@@ -28,9 +28,18 @@ class ControlState:
         if self.tablet_open == True:
             camera_text = "Планшет: Открыт"
         else:
-            camera_text = "Планшет: Открыт"
+            camera_text = "Планшет: Закрыт"
         return camera_text
-    
+
+    def need_tablet_toggle(self, desired_open):
+        if self.tablet_open == desired_open:
+            return False
+        else: return True
+
+    def record_tablet_toggle(self):
+        self.tablet_open = not self.tablet_open
+
+
     def need_door_toggle(self, door_side, desired_closed):
         current_close = {'left':self.left_closed,'vent':self.vent_closed,'right':self.right_closed}
         if door_side in current_close:
